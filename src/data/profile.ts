@@ -249,6 +249,53 @@ export const projects: ProjectItem[] = [
     links: [{ label: "View case study", href: "/projects/chopstick-ring" }],
   },
   {
+    title: "TeachAssist App",
+    description:
+      "My own iPhone app for TeachAssist, where my school board posts marks: what-if marks, what I need on the next test, and admission averages per program.",
+    year: "2026",
+    tags: ["React", "TypeScript", "Cloudflare Workers"],
+    credit: "Built with Claude",
+    tier: "other",
+    shots: [
+      {
+        src: "/projects/teachassist/card.jpg",
+        alt: "Three screens of the TeachAssist app: the course list with an 88.6% average, a course broken down by category, and the Minecraft theme",
+      },
+    ],
+    links: [{ label: "View case study", href: "/projects/teachassist" }],
+  },
+  {
+    title: "Clad",
+    description:
+      "An iPhone app that picks one outfit a morning from my own closet, for the weather, my mood and what I wore last week.",
+    year: "2026",
+    tags: ["JavaScript", "On-device AI", "Web app"],
+    credit: "Built with Claude",
+    tier: "other",
+    shots: [
+      {
+        src: "/projects/clad/card.jpg",
+        alt: "Three screens of Clad: a cold Tuesday's forecast with a casual outfit, the outfit's reasons, and a chat with Barnaby the fox valet",
+      },
+    ],
+    links: [{ label: "View case study", href: "/projects/clad" }],
+  },
+  {
+    title: "Sightline",
+    description:
+      "A top-down stealth shooter built solo in Java with Greenfoot, built around a flashlight that decides what you can see and what's about to see you.",
+    year: "2026",
+    tags: ["Java", "Greenfoot", "Object-oriented programming"],
+    tier: "other",
+    shots: [
+      {
+        src: "/projects/sightline/poster.jpg",
+        alt: "Sightline title screen: two SWAT operators breaching a dark doorway with a flashlight beam, tagline 'Fear what you cannot see'",
+      },
+    ],
+    links: [{ label: "View case study", href: "/projects/sightline" }],
+  },
+  {
     title: "iPhone Commercial",
     description:
       "A concept ad for the iPhone 16 Pro Max, modeled and animated in Blender, cut and graded in DaVinci Resolve.",
@@ -265,21 +312,6 @@ export const projects: ProjectItem[] = [
       },
     ],
     links: [{ label: "View case study", href: "/projects/first-light" }],
-  },
-  {
-    title: "Sightline",
-    description:
-      "A top-down stealth shooter built solo in Java with Greenfoot, built around a flashlight that decides what you can see and what's about to see you.",
-    year: "2026",
-    tags: ["Java", "Greenfoot", "Object-oriented programming"],
-    tier: "other",
-    shots: [
-      {
-        src: "/projects/sightline/poster.jpg",
-        alt: "Sightline title screen: two SWAT operators breaching a dark doorway with a flashlight beam, tagline 'Fear what you cannot see'",
-      },
-    ],
-    links: [{ label: "View case study", href: "/projects/sightline" }],
   },
 ];
 

@@ -227,7 +227,7 @@ export default function SightlinePage() {
               </p>
             </div>
             <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/drone", label: "Gesture-Controlled Drone" }} />
+              <CaseStudyFooter next={{ href: "/projects/first-light", label: "iPhone Commercial" }} />
             </div>
           </div>
         </section>

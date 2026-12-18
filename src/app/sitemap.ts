@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/data/profile";
+import { projects, siteUrl } from "@/data/profile";
 
 // Static export: this is emitted once at build time as /sitemap.xml.
 export const dynamic = "force-static";
 
-const routes = ["", "/projects/drone", "/projects/kalimbinator", "/projects/chopstick-ring"];
+// Every case study the homepage links to, so a new project can't be left out.
+const routes = [
+  "",
+  ...projects.flatMap((p) => (p.links ?? []).map((l) => l.href).filter((href) => href.startsWith("/"))),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
