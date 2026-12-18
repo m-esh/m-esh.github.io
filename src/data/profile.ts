@@ -220,7 +220,7 @@ export const projects: ProjectItem[] = [
   {
     title: "TeachAssist App",
     description:
-      "My own iPhone app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking.",
+      "My own iPhone app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking. Shown with demo marks.",
     year: "2026",
     tags: ["React", "TypeScript", "Cloudflare Workers"],
     tier: "featured",

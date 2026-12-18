@@ -105,6 +105,9 @@ export default function TeachAssistPage() {
                 },
               ]}
             />
+            <p className="mt-6 text-sm text-muted-foreground">
+              All marks in these screenshots are demo marks, not mine.
+            </p>
           </div>
         </section>
 
