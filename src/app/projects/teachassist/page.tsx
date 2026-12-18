@@ -150,28 +150,42 @@ export default function TeachAssistPage() {
         </section>
 
         <section id="story" className="relative scroll-mt-16 py-16 sm:py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:px-8">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-3 lg:px-8">
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                How it grew
+                Why it&apos;s better
               </h2>
               <p className="leading-relaxed text-muted-foreground">
-                It started with my marks, the what-if calculator and the
-                &ldquo;What do I need?&rdquo; calculator. Over the next month I added admission averages,
-                mark charts, themes, custom courses, the widget, guidance
-                booking and custom weightings. I built it with help from Claude.
+                TeachAssist only shows the marks. The app stays signed in,
+                opens straight to my courses, shows what changed since last
+                time, and does the math for me. I built it with help from
+                Claude over about a month, and it&apos;s how I check my marks
+                now.
               </p>
             </div>
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The hard part
+                Booking guidance
               </h2>
               <p className="leading-relaxed text-muted-foreground">
-                Reading the reports. Every teacher sets them up differently, and
-                my Tech Design course first showed up as 0.0% because the app
-                couldn&apos;t read its layout. When a report hides its weightings,
-                the app works them out from the course mark. My login never
-                leaves my phone except to sign in to TeachAssist.
+                Guidance appointments are booked through a box on
+                TeachAssist&apos;s main page. I added a button that sends me
+                a copy of that page with names and student numbers stripped
+                out, and built booking around it. Now I can see each
+                counsellor&apos;s open times, book one and cancel it without
+                opening the website.
+              </p>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                Friends use it
+              </h2>
+              <p className="leading-relaxed text-muted-foreground">
+                I&apos;ve shared it with friends, so it has to read their
+                courses as well, and every teacher sets up reports
+                differently. If a course looks wrong, they tap a button to
+                send me that page, anonymised, and I fix the reader. Each
+                person&apos;s login stays on their own phone.
               </p>
             </div>
           </div>
