@@ -329,7 +329,7 @@ export default function DronePage() {
               </p>
             </div>
             <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/kalimbinator", label: "Kalimbinator" }} />
+              <CaseStudyFooter next={{ href: "/projects/teachassist", label: "TeachAssist App" }} />
             </div>
           </div>
         </section>

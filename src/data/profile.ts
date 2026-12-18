@@ -218,6 +218,38 @@ export const projects: ProjectItem[] = [
     external: true,
   },
   {
+    title: "TeachAssist App",
+    description:
+      "My own iPhone app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking.",
+    year: "2026",
+    tags: ["React", "TypeScript", "Cloudflare Workers"],
+    tier: "featured",
+    composition: "single",
+    shots: [
+      {
+        src: "/projects/teachassist/banner.jpg",
+        alt: "Five screens of the TeachAssist app: courses with admission averages, a what-if projected mark, the What do I need calculator, guidance booking, and the Minecraft theme",
+      },
+    ],
+    links: [{ label: "View case study", href: "/projects/teachassist" }],
+  },
+  {
+    title: "Clad",
+    description:
+      "An iPhone app that picks one outfit a morning from my own closet, for the weather and my mood, and learns what I like from what I wear and skip.",
+    year: "2026",
+    tags: ["JavaScript", "On-device AI", "Web app"],
+    tier: "featured",
+    composition: "single",
+    shots: [
+      {
+        src: "/projects/clad/banner.jpg",
+        alt: "Five screens of Clad: a cold day's forecast and outfit, the outfit's reasons, swapping a sweater, a chat with Barnaby the fox valet, and settings showing its learned taste",
+      },
+    ],
+    links: [{ label: "View case study", href: "/projects/clad" }],
+  },
+  {
     title: "Kalimbinator",
     description:
       "A hand-cranked music box built around a re-tuned kalimba, where a 3D-printed peg drum plucks the tines to play a melody.",
@@ -247,38 +279,6 @@ export const projects: ProjectItem[] = [
       },
     ],
     links: [{ label: "View case study", href: "/projects/chopstick-ring" }],
-  },
-  {
-    title: "TeachAssist App",
-    description:
-      "My own iPhone app for TeachAssist, where my school board posts marks: what-if marks, what I need on the next test, and admission averages per program.",
-    year: "2026",
-    tags: ["React", "TypeScript", "Cloudflare Workers"],
-    credit: "Built with Claude",
-    tier: "other",
-    shots: [
-      {
-        src: "/projects/teachassist/card.jpg",
-        alt: "Three screens of the TeachAssist app: the course list with an 88.6% average, a course broken down by category, and the Minecraft theme",
-      },
-    ],
-    links: [{ label: "View case study", href: "/projects/teachassist" }],
-  },
-  {
-    title: "Clad",
-    description:
-      "An iPhone app that picks one outfit a morning from my own closet, for the weather, my mood and what I wore last week.",
-    year: "2026",
-    tags: ["JavaScript", "On-device AI", "Web app"],
-    credit: "Built with Claude",
-    tier: "other",
-    shots: [
-      {
-        src: "/projects/clad/card.jpg",
-        alt: "Three screens of Clad: a cold Tuesday's forecast with a casual outfit, the outfit's reasons, and a chat with Barnaby the fox valet",
-      },
-    ],
-    links: [{ label: "View case study", href: "/projects/clad" }],
   },
   {
     title: "Sightline",
