@@ -152,10 +152,10 @@ export type ProjectItem = {
   year: string;
   /** Tools and disciplines, rendered as a single understated line. */
   tags: string[];
-  /** `featured` gets a full-width row; `build` and `other` share a compact
-   *  two-column grid, with the screen-only work grouped last so the page
+  /** `featured` gets a full-width row and `app` sits side by side right under
+   *  them; `build` and `other` share a labelled two-column grid, with the screen-only work grouped last so the page
    *  leads with the physical engineering it's about. */
-  tier: "featured" | "build" | "other";
+  tier: "featured" | "app" | "build" | "other";
   /** Featured rows only: `pair` for objects that need two views, `single`
    *  for one photograph. Compact cards always show the first shot. */
   composition?: "pair" | "single";
@@ -223,12 +223,11 @@ export const projects: ProjectItem[] = [
       "My own iPhone app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking. Shown with demo marks.",
     year: "2026",
     tags: ["React", "TypeScript", "Cloudflare Workers"],
-    tier: "featured",
-    composition: "single",
+    tier: "app",
     shots: [
       {
-        src: "/projects/teachassist/banner.jpg",
-        alt: "Five screens of the TeachAssist app: courses with admission averages, a what-if projected mark, the What do I need calculator, guidance booking, and the Minecraft theme",
+        src: "/projects/teachassist/card.jpg",
+        alt: "Three screens of the TeachAssist app: courses with admission averages, a what-if projected mark, and the What do I need calculator",
       },
     ],
     links: [{ label: "View case study", href: "/projects/teachassist" }],
@@ -239,12 +238,11 @@ export const projects: ProjectItem[] = [
       "An iPhone app that picks one outfit a morning from my own closet, for the weather and my mood, and learns what I like from what I wear and skip.",
     year: "2026",
     tags: ["JavaScript", "On-device AI", "Web app"],
-    tier: "featured",
-    composition: "single",
+    tier: "app",
     shots: [
       {
-        src: "/projects/clad/banner.jpg",
-        alt: "Five screens of Clad: a cold day's forecast and outfit, the outfit's reasons, swapping a sweater, a chat with Barnaby the fox valet, and settings showing its learned taste",
+        src: "/projects/clad/card.jpg",
+        alt: "Three screens of Clad: a cold day's forecast and outfit, the outfit's reasons, and a chat with Barnaby the fox valet",
       },
     ],
     links: [{ label: "View case study", href: "/projects/clad" }],

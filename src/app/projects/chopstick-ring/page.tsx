@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Hand, Keyboard } from "lucide-react";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { TiltCard } from "@/components/tilt-card";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
@@ -121,15 +120,13 @@ const diagramParts: DiagramPart[] = [
 export default function ChopstickRingPage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden py-20 sm:py-28">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.18em]">Case Study · 2025</span>
+            <span className="text-sm text-muted-foreground">2025</span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               Chopstick Ring
             </h1>
@@ -140,15 +137,15 @@ export default function ChopstickRingPage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-md">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Role</dt>
+                <dt className="text-muted-foreground">Role</dt>
                 <dd className="font-medium">Design &amp; build</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Tools</dt>
+                <dt className="text-muted-foreground">Tools</dt>
                 <dd className="font-medium">CAD, 3D printing</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Parts</dt>
+                <dt className="text-muted-foreground">Parts</dt>
                 {/* Five distinct parts are modeled and dimensioned (arm,
                     bracket, ring, pin, bushing) across six drawing sheets, the
                     first being the assembly overview. The old "6-piece" figure
@@ -210,7 +207,7 @@ export default function ChopstickRingPage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-2 p-6">
-                  <span className="flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                     <Hand className="size-3.5" /> Eating mode
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -231,7 +228,7 @@ export default function ChopstickRingPage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-2 p-6">
-                  <span className="flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                     <Keyboard className="size-3.5" /> Typing mode
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -248,8 +245,7 @@ export default function ChopstickRingPage() {
         {/* Anatomy / parts diagram */}
         <section id="anatomy" className="relative scroll-mt-16 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <span className="font-mono text-xs text-muted-foreground uppercase tracking-[0.18em]">Anatomy</span>
-            <h2 className="mt-3 text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               Tap a label to open its drawing
             </h2>
             <p className="mt-3 max-w-2xl text-balance leading-relaxed text-muted-foreground">

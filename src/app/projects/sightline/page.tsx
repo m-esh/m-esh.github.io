@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { TiltCard } from "@/components/tilt-card";
+import { FlashlightImage } from "@/components/flashlight-image";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -21,8 +21,6 @@ export const metadata: Metadata = {
 export default function SightlinePage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
@@ -32,8 +30,8 @@ export default function SightlinePage() {
             into a side column. */}
         <section className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Case Study · June 2026
+            <span className="text-sm text-muted-foreground">
+              June 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               Sightline
@@ -46,19 +44,19 @@ export default function SightlinePage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-md">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Role
                 </dt>
                 <dd className="font-medium">Code &amp; design</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Tools
                 </dt>
                 <dd className="font-medium">Java, Greenfoot</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Built for
                 </dt>
                 <dd className="font-medium">Grade 11 Intro to CS</dd>
@@ -72,16 +70,13 @@ export default function SightlinePage() {
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
-                <TiltCard className="aspect-[4/3]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/projects/sightline/poster.jpg"
-                    alt="Sightline title screen: two SWAT operators breaching a dark doorway with a flashlight beam, tagline 'Fear what you cannot see'"
-                    className="size-full object-cover"
-                  />
-                </TiltCard>
+                <FlashlightImage
+                  src="/projects/sightline/poster.jpg"
+                  alt="Sightline title screen: two SWAT operators breaching a dark doorway with a flashlight beam, tagline 'Fear what you cannot see'"
+                  className="aspect-[4/3]"
+                />
                 <div className="flex flex-col gap-2 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     Title screen
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -102,7 +97,7 @@ export default function SightlinePage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-2 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     Actual gameplay
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">

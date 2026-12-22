@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { TiltCard } from "@/components/tilt-card";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
@@ -21,8 +20,6 @@ export const metadata: Metadata = {
 export default function DronePage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
@@ -31,7 +28,7 @@ export default function DronePage() {
         <section className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.15fr_minmax(0,26rem)] lg:px-8">
             <div className="flex flex-col gap-5">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               Built with a friend · 2026
             </span>
             {/* The hyphen is a break opportunity, so the title kept splitting
@@ -50,19 +47,19 @@ export default function DronePage() {
             </p>
             <dl className="mt-2 grid grid-cols-2 gap-4 pt-5 text-sm sm:max-w-2xl sm:grid-cols-4">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Role
                 </dt>
                 <dd className="font-medium">Design &amp; build</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Tools
                 </dt>
                 <dd className="font-medium">CAD, ESP32, Betaflight</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Control
                 </dt>
                 <dd className="font-medium">Flex-sensor glove</dd>
@@ -70,7 +67,7 @@ export default function DronePage() {
               {/* States only what the footage actually shows, so a reader can
                   tell a demonstrated capability from an intended one. */}
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Demonstrated
                 </dt>
                 <dd className="font-medium">Lift-off &amp; live channel input</dd>
@@ -161,7 +158,7 @@ export default function DronePage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     The printed frame
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -181,7 +178,7 @@ export default function DronePage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     The brains
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -219,7 +216,7 @@ export default function DronePage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     The glove
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -240,7 +237,7 @@ export default function DronePage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     Sensor wiring
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -279,7 +276,7 @@ export default function DronePage() {
                 preload="metadata"
               />
               <div className="flex flex-col gap-1 p-6">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="text-sm font-medium text-foreground">
                   Betaflight setup
                 </span>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -299,7 +296,7 @@ export default function DronePage() {
                 preload="metadata"
               />
               <div className="flex flex-col gap-1 p-6">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <span className="text-sm font-medium text-foreground">
                   First lift-off
                 </span>
                 <p className="text-sm leading-relaxed text-muted-foreground">

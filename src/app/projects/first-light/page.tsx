@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -19,8 +18,6 @@ export const metadata: Metadata = {
 export default function FirstLightPage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
@@ -30,8 +27,8 @@ export default function FirstLightPage() {
             below instead of being squeezed into a side column at 16:9. */}
         <section className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Case Study · May 2025
+            <span className="text-sm text-muted-foreground">
+              May 2025
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               iPhone Commercial
@@ -48,19 +45,19 @@ export default function FirstLightPage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-md">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Role
                 </dt>
                 <dd className="font-medium">Model, animate, edit &amp; grade</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Tools
                 </dt>
                 <dd className="font-medium">Blender, DaVinci Resolve</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Length
                 </dt>
                 <dd className="font-medium">0:40</dd>

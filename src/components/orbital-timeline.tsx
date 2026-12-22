@@ -124,7 +124,7 @@ function OrbitNode({
                 label never has to compete with the orbit rings behind it. */}
             <span
               className={cn(
-                "whitespace-nowrap rounded-md px-0.5 py-0.5 font-mono text-[10px] uppercase tracking-normal transition-colors sm:px-1.5 sm:text-[11px] sm:tracking-wider",
+                "whitespace-nowrap rounded-md px-0.5 py-0.5 text-[11px] transition-colors sm:px-1.5 sm:text-xs",
                 active
                   ? "bg-primary/15 text-foreground"
                   : "text-muted-foreground group-hover/node:text-foreground"
@@ -249,7 +249,7 @@ export function OrbitalTimeline() {
           {/* center hub */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-primary/30 bg-card text-center sm:size-24">
             <div>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span className="block text-xs text-muted-foreground">
                 Roles
               </span>
               <span className="block font-display text-2xl font-semibold text-foreground sm:text-3xl">
@@ -294,7 +294,7 @@ export function OrbitalTimeline() {
           </button>
 
           <p className="flex min-w-[10rem] flex-col items-center gap-0.5 text-center">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-foreground">
+            <span className="text-sm font-medium text-foreground">
               {nodes[active].short}
             </span>
             <span className="font-mono text-[10px] tabular-nums text-muted-foreground">

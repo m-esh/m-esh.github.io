@@ -13,7 +13,7 @@ export function CaseStudyFooter({ next }: { next: { href: string; label: string 
       </Link>
 
       <Link href={next.href} className="focus-ring group flex flex-col items-start gap-1 rounded-lg px-1.5 py-1 sm:items-end">
-        <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="text-sm text-muted-foreground">
           Next project
         </span>
         <span className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight transition-colors group-hover:text-primary sm:text-xl">

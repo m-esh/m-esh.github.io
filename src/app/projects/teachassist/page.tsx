@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { PhoneGallery } from "@/components/phone-gallery";
 import { FeatureGrid } from "@/components/feature-grid";
+import { NeedCalculator } from "./need-calculator";
 
 const sections = [
   { id: "features", label: "Features" },
+  { id: "try", label: "Try it" },
   { id: "more", label: "And more" },
   { id: "story", label: "Story" },
 ];
@@ -21,15 +22,13 @@ export const metadata: Metadata = {
 export default function TeachAssistPage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
         <section className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Case Study · 2026
+            <span className="text-sm text-muted-foreground">
+              2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               TeachAssist App
@@ -42,15 +41,15 @@ export default function TeachAssistPage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-lg">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Role</dt>
+                <dt className="text-muted-foreground">Role</dt>
                 <dd className="font-medium">Design &amp; build</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Stack</dt>
+                <dt className="text-muted-foreground">Stack</dt>
                 <dd className="font-medium">React, TypeScript, Cloudflare</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Runs on</dt>
+                <dt className="text-muted-foreground">Runs on</dt>
                 <dd className="font-medium">iPhone home screen</dd>
               </div>
             </dl>
@@ -108,6 +107,20 @@ export default function TeachAssistPage() {
             <p className="mt-6 text-sm text-muted-foreground">
               All marks in these screenshots are demo marks, not mine.
             </p>
+          </div>
+        </section>
+
+        <section id="try" className="relative scroll-mt-16 py-16 sm:py-20">
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+            <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              What do I need?
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              A simple version of the app&apos;s calculator. Try your own marks.
+            </p>
+            <div className="mt-8">
+              <NeedCalculator />
+            </div>
           </div>
         </section>
 

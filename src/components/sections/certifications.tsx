@@ -11,7 +11,6 @@ export function Certifications() {
     <section id="certifications" className="relative scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading
-          index="04"
           title="Certifications"
         />
 

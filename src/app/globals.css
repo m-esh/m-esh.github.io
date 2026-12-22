@@ -383,3 +383,23 @@ html[data-intro-playing] {
     transform: none;
   }
 }
+
+/* Sightline title art: hover puts the lights out and the cursor holds the
+   flashlight. Lit normally everywhere the effect wouldn't work well. */
+.flashlight-room {
+  transition: filter var(--motion-slow) var(--ease-out);
+}
+.flashlight-beam {
+  opacity: 0;
+  filter: brightness(1.35);
+  mask-image: radial-gradient(circle 9rem at var(--beam-x, 50%) var(--beam-y, 50%), #000 40%, transparent);
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .flashlight:hover .flashlight-room {
+    filter: brightness(0.14);
+  }
+  .flashlight:hover .flashlight-beam {
+    opacity: 1;
+  }
+}

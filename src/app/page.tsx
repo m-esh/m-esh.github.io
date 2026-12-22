@@ -1,5 +1,4 @@
 import { SiteHeader } from "@/components/site-header";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
@@ -16,7 +15,6 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <ScrollProgress />
       <SiteHeader />
       <main id="content" className="flex-1">
         <Hero />

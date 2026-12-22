@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { TiltCard } from "@/components/tilt-card";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
@@ -20,15 +19,13 @@ export const metadata: Metadata = {
 export default function KalimbinatorPage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
         {/* Hero */}
         <section className="relative overflow-hidden py-20 sm:py-28">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-sm text-muted-foreground">
               Independent Study · 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
@@ -42,19 +39,19 @@ export default function KalimbinatorPage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-md">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Role
                 </dt>
                 <dd className="font-medium">Design, build &amp; tune</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Tools
                 </dt>
                 <dd className="font-medium">CAD, 3D printing</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="text-muted-foreground">
                   Power
                 </dt>
                 <dd className="font-medium">Hand-crank</dd>
@@ -122,7 +119,7 @@ export default function KalimbinatorPage() {
                   />
                 </TiltCard>
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     CAD render
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -143,7 +140,7 @@ export default function KalimbinatorPage() {
                   preload="metadata"
                 />
                 <div className="flex flex-col gap-1 p-6">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     The build, working
                   </span>
                   <p className="text-sm leading-relaxed text-muted-foreground">

@@ -211,7 +211,7 @@ export function Lightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-glow-secondary/80">
+        <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
           <Search className="size-3" /> {zoomHint}
         </span>
       </div>

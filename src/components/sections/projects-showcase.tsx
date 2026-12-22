@@ -157,13 +157,15 @@ function CompactProject({ project }: { project: ProjectItem }) {
   );
 }
 
-function CompactGroup({ label, items }: { label: string; items: ProjectItem[] }) {
+function CompactGroup({ label, items }: { label?: string; items: ProjectItem[] }) {
   return (
     <div className="border-t border-border/40 pt-14 sm:pt-16">
-      <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-        {label}
-      </h3>
-      <div className="mt-8 grid gap-12 sm:grid-cols-2 sm:gap-8">
+      {label && (
+        <h3 className="text-sm text-muted-foreground">
+          {label}
+        </h3>
+      )}
+      <div className={cn("grid gap-12 sm:grid-cols-2 sm:gap-8", label && "mt-8")}>
         {items.map((project) => (
           <CompactProject key={project.title} project={project} />
         ))}
@@ -174,13 +176,14 @@ function CompactGroup({ label, items }: { label: string; items: ProjectItem[] })
 
 export function ProjectsShowcase() {
   const featured = projects.filter((p) => p.tier === "featured");
+  const apps = projects.filter((p) => p.tier === "app");
   const builds = projects.filter((p) => p.tier === "build");
   const other = projects.filter((p) => p.tier === "other");
 
   return (
     <section id="projects" className="relative scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <SectionHeading index="01" title="Projects" />
+        <SectionHeading title="Projects" />
 
         <Reveal delay={0.08} className="mt-12 flex flex-col gap-14 sm:gap-16">
           {featured.map((project, i) => (
@@ -191,6 +194,7 @@ export function ProjectsShowcase() {
               <FeaturedProject project={project} eager={i === 0} />
             </div>
           ))}
+          <CompactGroup items={apps} />
           <CompactGroup label="More builds" items={builds} />
           <CompactGroup label="Other work" items={other} />
         </Reveal>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { ScrollProgress } from "@/components/scroll-progress";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { PhoneGallery } from "@/components/phone-gallery";
@@ -21,15 +20,13 @@ export const metadata: Metadata = {
 export default function CladPage() {
   return (
     <>
-      <ScrollProgress />
-
       <CaseStudyNav sections={sections} />
 
       <main className="flex-1 pt-16">
         <section className="relative overflow-hidden py-16 sm:py-20">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-              Case Study · November 2026
+            <span className="text-sm text-muted-foreground">
+              November 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               Clad
@@ -41,15 +38,15 @@ export default function CladPage() {
             </p>
             <dl className="mt-2 grid grid-cols-3 gap-4 pt-5 text-sm sm:max-w-lg">
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Role</dt>
+                <dt className="text-muted-foreground">Role</dt>
                 <dd className="font-medium">Design &amp; build</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Stack</dt>
+                <dt className="text-muted-foreground">Stack</dt>
                 <dd className="font-medium">JavaScript, on-device AI</dd>
               </div>
               <div className="flex flex-col gap-1">
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">Runs on</dt>
+                <dt className="text-muted-foreground">Runs on</dt>
                 <dd className="font-medium">iPhone home screen</dd>
               </div>
             </dl>

@@ -1,10 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Hand } from "lucide-react";
 import {
   animate,
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -124,7 +122,6 @@ export function HeroObject() {
   const [dragging, setDragging] = React.useState(false);
   const [inView, setInView] = React.useState(true);
   const stageRef = React.useRef<HTMLDivElement>(null);
-  const [hasInteracted, setHasInteracted] = React.useState(false);
 
   const autoSpin = useMotionValue(0);
   const dragX = useMotionValue(0);
@@ -185,7 +182,6 @@ export function HeroObject() {
       lastTime: performance.now(),
     };
     setDragging(true);
-    setHasInteracted(true);
     momentum.current?.stop();
   };
 
@@ -316,36 +312,6 @@ export function HeroObject() {
           />
         ))}
       </motion.div>
-
-      {/* Names the interaction instead of leaving a bare icon to be guessed
-          at. Both verbs are real: a drag rotates, a tap cycles the shape. */}
-      <AnimatePresence>
-        {!hasInteracted && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute inset-x-0 -bottom-2 flex justify-center"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/85 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground backdrop-blur-sm">
-              <motion.span
-                aria-hidden
-                className="inline-flex"
-                animate={reduceMotion ? undefined : { x: [0, 5, -5, 0] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Hand className="size-3.5" />
-              </motion.span>
-              {/* The second clause is dropped on phones, where the full
-                  string wrapped onto two lines inside the pill. */}
-              <span className="whitespace-nowrap">
-                Drag to rotate<span className="hidden sm:inline"> · tap to morph</span>
-              </span>
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export function PhoneGallery({ shots }: { shots: PhoneShot[] }) {
             />
           </div>
           <figcaption className="flex flex-col gap-1.5">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="text-sm font-medium text-foreground">
               {shot.label}
             </span>
             <span className="text-sm leading-relaxed text-muted-foreground">{shot.caption}</span>
