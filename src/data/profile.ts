@@ -273,7 +273,7 @@ export const projects: ProjectItem[] = [
     shots: [
       {
         src: "/projects/chopstick-ring/prototype-eating-mode.jpg",
-        alt: "Chopstick Ring prototype open in eating position, the arm swung down from the finger rings",
+        alt: "Chopstick Ring prototype opened out into its resting position, with the two finger rings at the hinge",
       },
     ],
     links: [{ label: "View case study", href: "/projects/chopstick-ring" }],
