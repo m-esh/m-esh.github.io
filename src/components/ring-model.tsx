@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 
 import type { RingScene } from "@/components/ring-scene";
 import { cn } from "@/lib/utils";
@@ -122,7 +121,7 @@ export function RingModel() {
   };
 
   return (
-    <figure className="flex flex-col">
+    <div className="flex flex-col">
       <div
         ref={stage}
         role="group"
@@ -150,18 +149,8 @@ export function RingModel() {
         </noscript>
       </div>
 
-      <figcaption className="relative flex items-center justify-between gap-5">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          My{" "}
-          <Link
-            href="/projects/chopstick-ring"
-            className="focus-ring rounded-sm font-medium text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary"
-          >
-            Chopstick Ring
-          </Link>
-          , modeled from its CAD drawings.
-          {status === "ready" && " Drag to turn it."}
-        </p>
+      {/* Fixed height so nothing shifts when the button arrives. */}
+      <div className="relative flex h-11 justify-center">
         {status === "ready" && (
           <button
             type="button"
@@ -171,8 +160,8 @@ export function RingModel() {
             {open ? "Fold it" : "Open it"}
           </button>
         )}
-      </figcaption>
-    </figure>
+      </div>
+    </div>
   );
 }
 
