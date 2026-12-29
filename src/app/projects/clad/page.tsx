@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { PhoneGallery } from "@/components/phone-gallery";
@@ -11,11 +12,12 @@ const sections = [
   { id: "story", label: "Story" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "clad",
   title: "Clad",
   description:
     "An iPhone app that picks one outfit a morning from my own closet, for the weather and my mood, and learns what I like from every outfit I wear, skip or swap.",
-};
+});
 
 export default function CladPage() {
   return (

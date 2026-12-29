@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hand, Keyboard } from "lucide-react";
 
 import { TiltCard } from "@/components/tilt-card";
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { type GalleryItem } from "./project-gallery";
@@ -13,11 +14,12 @@ const sections = [
   { id: "anatomy", label: "Anatomy" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "chopstick-ring",
   title: "Chopstick Ring",
   description:
     "A finger-worn chopstick that flips between an eating utensil and a flat fold against your fingers, sketched, modeled in CAD, 3D printed, and assembled by hand.",
-};
+});
 
 const cadSheets: GalleryItem[] = [
   {

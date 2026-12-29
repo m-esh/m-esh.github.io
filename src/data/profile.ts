@@ -17,7 +17,7 @@ export const profile = {
     "I'm a Grade 12 student who builds robots, mechanisms, and the electronics that make them move.",
   longBio: [
     "I'm Mehrdad Shariatmadari, a Grade 12 student in Toronto aiming for mechatronics engineering, the place where mechanical design, electronics, and code have to meet.",
-    "Most of my time goes to FRC Team 7902, where I help lead the manufacturing subdivision and drive at competition. The rest goes into build projects: a music box and a wearable chopstick I designed on my own, and a gesture-controlled drone I built with a friend.",
+    "Most of my time goes to FRC Team 7902, where I help lead the manufacturing subdivision and drive at competition. The rest goes into build projects: a music box and a wearable chopstick I designed on my own, a gesture-controlled drone I built with a friend, and lately two apps.",
     "The rest of the week is lifeguarding for the City of Toronto, tutoring, and playing in my school's music program. The Kalimbinator came out of that last one: I wanted a machine that could play a phrase I liked, so I spent six rounds of CAD working out how to make a drum pluck it.",
   ],
   email: "mehrdad.shari@gmail.com",
@@ -218,16 +218,16 @@ export const projects: ProjectItem[] = [
     external: true,
   },
   {
-    title: "TeachAssist App",
+    title: "Teach Assist++",
     description:
-      "My own iPhone app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking. Shown with demo marks.",
+      "My own app for TeachAssist, where my school board posts marks. What-if marks, what I need on the next test, custom weightings, admission averages and guidance booking. Shown with demo marks.",
     year: "2026",
     tags: ["React", "TypeScript", "Cloudflare Workers"],
     tier: "app",
     shots: [
       {
         src: "/projects/teachassist/card.jpg",
-        alt: "Three screens of the TeachAssist app: courses with admission averages, a what-if projected mark, and the What do I need calculator",
+        alt: "Three screens of Teach Assist++: the average and its history, a what-if mark going from 85.1% to 87.3%, and the What do I need calculator",
       },
     ],
     links: [{ label: "View case study", href: "/projects/teachassist" }],

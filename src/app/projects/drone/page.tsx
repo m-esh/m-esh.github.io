@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { TiltCard } from "@/components/tilt-card";
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -11,11 +12,12 @@ const sections = [
   { id: "flight", label: "Flight" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "drone",
   title: "Gesture-Controlled Drone",
   description:
     "A 3D-printed drone flown with a flex-sensor glove: hand gestures become stick inputs, streamed from an ESP32 on the back of your hand to a Betaflight flight controller.",
-};
+});
 
 export default function DronePage() {
   return (
@@ -326,7 +328,7 @@ export default function DronePage() {
               </p>
             </div>
             <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/teachassist", label: "TeachAssist App" }} />
+              <CaseStudyFooter next={{ href: "/projects/teachassist", label: "Teach Assist++" }} />
             </div>
           </div>
         </section>

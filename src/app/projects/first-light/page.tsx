@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -9,11 +10,12 @@ const sections = [
   { id: "process", label: "Process" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "first-light",
   title: "iPhone Commercial",
   description:
     "A concept ad for the iPhone 16 Pro Max, modeled in Blender and cut in DaVinci Resolve. Not an Apple production.",
-};
+});
 
 export default function FirstLightPage() {
   return (

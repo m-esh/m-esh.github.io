@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { TiltCard } from "@/components/tilt-card";
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -10,11 +11,12 @@ const sections = [
   { id: "process", label: "Process" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "kalimbinator",
   title: "Kalimbinator",
   description:
     "A hand-crank music box, built around a re-tuned kalimba and a custom 3D-printed drum, that plays the opening of the tenor saxophone solo from Omar Thomas' Come Sunday.",
-};
+});
 
 export default function KalimbinatorPage() {
   return (

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { PhoneGallery } from "@/components/phone-gallery";
@@ -13,11 +14,12 @@ const sections = [
   { id: "story", label: "Story" },
 ];
 
-export const metadata: Metadata = {
-  title: "TeachAssist App",
+export const metadata: Metadata = projectMetadata({
+  slug: "teachassist",
+  title: "Teach Assist++",
   description:
-    "My own iPhone app for TeachAssist, where York Region posts marks: a what-if mark calculator, what I need on the next test, custom weightings, admission averages and guidance booking.",
-};
+    "My own app for TeachAssist, where York Region posts marks: a what-if mark calculator, what I need on the next test, custom weightings, admission averages and guidance booking.",
+});
 
 export default function TeachAssistPage() {
   return (
@@ -31,7 +33,7 @@ export default function TeachAssistPage() {
               2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              TeachAssist App
+              Teach Assist++
             </h1>
             <p className="max-w-xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl">
               York Region posts our marks on TeachAssist, but it only shows
@@ -50,7 +52,7 @@ export default function TeachAssistPage() {
               </div>
               <div className="flex flex-col gap-1">
                 <dt className="text-muted-foreground">Runs on</dt>
-                <dd className="font-medium">iPhone home screen</dd>
+                <dd className="font-medium">Phone and computer</dd>
               </div>
             </dl>
           </div>
@@ -62,49 +64,72 @@ export default function TeachAssistPage() {
               shots={[
                 {
                   src: "/projects/teachassist/courses.jpg",
-                  alt: "The Courses screen: an 88.6% average, a Top 6 admission average of 87.5%, and the semester's courses",
+                  alt: "The Courses screen: an 87.2% average with its history since September, and a Top 6 admission average of 87.3%",
                   label: "Marks and averages",
                   caption:
-                    "Every course and mark, plus an admission average for each university program.",
-                },
-                {
-                  src: "/projects/teachassist/whatif.jpg",
-                  alt: "What-if mode on Advanced Functions: a projected 85.1% against TeachAssist's 83.9%",
-                  label: "Mark calculator",
-                  caption:
-                    "Add a test or change a mark and see the new course mark.",
+                    "Every mark and how it has moved, plus an admission average for each university program.",
                 },
                 {
                   src: "/projects/teachassist/need.jpg",
-                  alt: "What do I need: a goal of 85% with a test and the final still to come, needing 93.9% on each",
+                  alt: "What do I need: a goal of 90% with one test and the final left, needing 95.9% on both",
                   label: "What do I need?",
                   caption:
-                    "Set a goal and it shows the mark needed on what's left.",
+                    "Set a goal and say what's left, like one test and the final. It gives the score to aim for.",
+                },
+                {
+                  src: "/projects/teachassist/whatif.jpg",
+                  alt: "What-if mode on Advanced Functions: a made-up test moves the mark from 85.1% to 87.3%",
+                  label: "Mark calculator",
+                  caption:
+                    "Try a mark before the test happens and see the course mark before and after.",
                 },
                 {
                   src: "/projects/teachassist/weightings.jpg",
-                  alt: "The Weightings sheet with Knowledge, Thinking, Communication and Application at 17.5 each and the Final at 30",
+                  alt: "The Weightings sheet: Knowledge 25, Thinking 15, Communication 10, Application 20 and Final 30",
                   label: "Weightings",
                   caption:
-                    "Change a course's weightings and every mark recalculates.",
+                    "Match them to the course outline and every mark recalculates.",
                 },
                 {
                   src: "/projects/teachassist/guidance.jpg",
-                  alt: "The Guidance tab showing three counsellors and their open appointment times for the day",
+                  alt: "The Guidance tab showing counsellors and their open appointment times for the day",
                   label: "Guidance booking",
                   caption:
-                    "Book or cancel a guidance appointment from the counsellors' open times.",
+                    "Flip through the days, then book or cancel one of the counsellors' open times.",
                 },
                 {
                   src: "/projects/teachassist/theme.jpg",
-                  alt: "The Courses screen in the Minecraft theme, with blocky type and a green segmented ring",
+                  alt: "The Courses screen in the Krillion theme, with a pixel sky, cyan frames and terminal type",
                   label: "Themes",
                   caption:
-                    "Plain colours, or themes like Minecraft, Zelda and Portal.",
+                    "Ten colours and seven game themes, including Minecraft, Portal and this one, Krillion.",
                 },
               ]}
             />
-            <p className="mt-6 text-sm text-muted-foreground">
+            <figure className="mt-12 flex flex-col gap-4 sm:mt-16">
+              <div className="overflow-hidden rounded-2xl border border-border/60 bg-black">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/projects/teachassist/computer.jpg"
+                  alt="Teach Assist++ on a computer: a sidebar on the left, the average and its history in the middle, and the course list on the right"
+                  width={1920}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium text-foreground">
+                  On a computer
+                </span>
+                <span className="text-sm leading-relaxed text-muted-foreground">
+                  The same app spreads out to fill the window, with a sidebar
+                  and keyboard support.
+                </span>
+              </figcaption>
+            </figure>
+            <p className="mt-8 text-sm text-muted-foreground">
               All marks in these screenshots are demo marks, not mine.
             </p>
           </div>
@@ -137,16 +162,16 @@ export default function TeachAssistPage() {
                     body: "Shows new and changed marks every time it syncs.",
                   },
                   {
-                    title: "Mark history",
-                    body: "A chart of each course's mark after every evaluation.",
+                    title: "Test details",
+                    body: "Tap a test for its sections, the feedback, and what it did to the mark.",
                   },
                   {
                     title: "Face ID and PIN",
-                    body: "Lock it with Face ID or a PIN that encrypts everything.",
+                    body: "Lock it with Face ID or a PIN. Setting a PIN encrypts what it saves.",
                   },
                   {
                     title: "Widgets",
-                    body: "My average and courses on the Home Screen and Lock Screen.",
+                    body: "An average and courses on the iPhone Home Screen and Lock Screen.",
                   },
                   {
                     title: "Custom courses",
@@ -171,9 +196,8 @@ export default function TeachAssistPage() {
               <p className="leading-relaxed text-muted-foreground">
                 TeachAssist only shows the marks. The app stays signed in,
                 opens straight to my courses, shows what changed since last
-                time, and does the math for me. I built it with help from
-                Claude over about a month, and it&apos;s how I check my marks
-                now.
+                time, and does the math for me. I started it in November with
+                help from Claude, and it&apos;s how I check my marks now.
               </p>
             </div>
             <div className="flex flex-col gap-4">
@@ -197,8 +221,9 @@ export default function TeachAssistPage() {
                 I&apos;ve shared it with friends, so it has to read their
                 courses as well, and every teacher sets up reports
                 differently. If a course looks wrong, they tap a button to
-                send me that page, anonymised, and I fix the reader. Each
-                person&apos;s login stays on their own phone.
+                send me that page, anonymised, and I fix the reader. There&apos;s
+                also a demo account with made-up marks, so I can show someone
+                the app without showing them mine.
               </p>
             </div>
           </div>

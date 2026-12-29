@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { TiltCard } from "@/components/tilt-card";
 import { FlashlightImage } from "@/components/flashlight-image";
+import { projectMetadata } from "@/lib/project-metadata";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -12,11 +13,12 @@ const sections = [
   { id: "process", label: "Process" },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = projectMetadata({
+  slug: "sightline",
   title: "Sightline",
   description:
     "A top-down stealth shooter inspired by Ready or Not, built solo in Java with Greenfoot for a grade 11 Intro to Computer Science class. My first full game.",
-};
+});
 
 export default function SightlinePage() {
   return (
