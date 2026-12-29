@@ -297,7 +297,7 @@ export function OrbitalTimeline() {
             <span className="text-sm font-medium text-foreground">
               {nodes[active].short}
             </span>
-            <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            <span className="text-xs tabular-nums text-muted-foreground">
               {active + 1} / {total}
             </span>
           </p>
@@ -340,7 +340,7 @@ export function OrbitalTimeline() {
             <p className="mt-1 max-w-sm text-sm font-medium text-foreground/80">{item.role}</p>
           </div>
           <div className="flex flex-col items-start gap-1 text-sm text-muted-foreground sm:items-end">
-            <span className="font-mono text-xs tracking-wide">{item.period}</span>
+            <span className="text-sm tabular-nums">{item.period}</span>
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-3.5" aria-hidden /> {item.location}
             </span>

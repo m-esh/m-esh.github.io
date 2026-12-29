@@ -15,13 +15,12 @@ export function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
-        <h2 className="animate-fade-up text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h2 className="text-balance font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           <TextRewind text="Contact me" />
         </h2>
 
         <p
-          style={{ animationDelay: "0.06s" }}
-          className="animate-fade-up mx-auto mt-5 max-w-xl text-balance leading-relaxed text-muted-foreground"
+          className="mx-auto mt-5 max-w-xl text-balance leading-relaxed text-muted-foreground"
         >
           If you&apos;re working on something mechanical, electronic, or somewhere in
           between, I&apos;d like to hear about it. Questions about any of these
@@ -29,8 +28,7 @@ export function Contact() {
         </p>
 
         <div
-          style={{ animationDelay: "0.12s" }}
-          className="animate-fade-up mt-9 flex flex-col items-center gap-6"
+          className="mt-9 flex flex-col items-center gap-6"
         >
           <Magnetic>
             <Button size="lg" asChild>
@@ -42,7 +40,7 @@ export function Contact() {
 
           {/* Selectable plain text, plus a copy button that never replaces it. */}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="select-all font-mono text-sm text-muted-foreground">
+            <span className="select-all text-muted-foreground">
               {profile.email}
             </span>
             <CopyEmail email={profile.email} />
@@ -55,7 +53,7 @@ export function Contact() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="focus-ring inline-flex items-center gap-2 rounded-lg px-1.5 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="focus-ring inline-flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 <link.icon className="size-4" aria-hidden /> {link.label}
               </a>

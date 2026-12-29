@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
@@ -13,7 +12,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <Reveal
+    <div
       className={cn(
         "flex max-w-2xl flex-col gap-3",
         align === "center" && "mx-auto items-center text-center",
@@ -28,6 +27,6 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </Reveal>
+    </div>
   );
 }

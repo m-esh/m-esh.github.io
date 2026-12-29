@@ -159,20 +159,6 @@
     text-wrap: balance;
   }
 
-  /* Scroll reveal.
-
-     The hidden state is gated on html[data-js], which an inline script sets
-     before the first paint. That matters: arming this from a React effect
-     meant the page painted fully and then snapped blank at hydration — a
-     visible flash of the whole site. Because the flag is only ever set by
-     script, a browser without JS never hides anything. */
-  html[data-js] .reveal {
-    opacity: 0;
-    transform: translateY(var(--reveal-y, 20px));
-  }
-  html[data-js] .reveal[data-reveal="in"] {
-    animation: reveal-in var(--motion-slow) var(--ease-out) var(--reveal-delay, 0s) forwards;
-  }
   /* Short crossfade when the orbit swaps roles. Enter-only: nothing waits on
      an exit, so a new role is readable the moment it is selected. */
   @keyframes panel-in {
@@ -183,26 +169,6 @@
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  @keyframes reveal-in {
-    from {
-      opacity: 0;
-      transform: translateY(var(--reveal-y, 20px));
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html[data-js] .reveal {
-      opacity: 1;
-      transform: none;
-    }
-    html[data-js] .reveal[data-reveal="in"] {
-      animation: none;
     }
   }
 
@@ -290,64 +256,6 @@ html[data-intro-seen] .intro {
    script clears the attribute when it ends. */
 html[data-intro-playing] {
   overflow: hidden;
-}
-
-.cube-face {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 180px;
-  height: 180px;
-  /* --cube-edge lifts on hover and again while dragging, so grabbing the
-     object visibly responds instead of only changing the cursor. */
-  border: 1px solid oklch(0.72 0.25 345 / var(--cube-edge, 0.55));
-  background-color: oklch(0.72 0.25 345 / 0.05);
-  background-image:
-    repeating-linear-gradient(to right, oklch(0.72 0.25 345 / calc(var(--cube-edge, 0.55) * 0.32)) 0 1px, transparent 1px 45px),
-    repeating-linear-gradient(to bottom, oklch(0.72 0.25 345 / calc(var(--cube-edge, 0.55) * 0.32)) 0 1px, transparent 1px 45px);
-  /* Double-sided faces: with backface culling, a face rotated past 90° by a
-     drag would vanish instead of showing its back. */
-  transition:
-    transform 0.6s var(--ease-out),
-    opacity var(--motion-slow) var(--ease-out),
-    border-color var(--motion-base) var(--ease-out),
-    background-image var(--motion-base) var(--ease-out);
-}
-
-/* Registered so the value can actually interpolate; an unregistered custom
-   property would jump between states instead of easing. */
-@property --cube-edge {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0.55;
-}
-
-/* A single ring in the sphere or torus wireframe. Same material as the cube
-   faces, but always circular — the sphere and torus are both built entirely
-   out of these, positioned and sized differently per shape. */
-.cube-ring {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  border-radius: 9999px;
-  border: 1px solid oklch(0.72 0.25 345 / var(--cube-edge, 0.55));
-  background-color: oklch(0.72 0.25 345 / 0.05);
-  transition:
-    opacity var(--motion-slow) var(--ease-out),
-    border-color var(--motion-base) var(--ease-out);
-}
-
-.cube-stage {
-  --cube-edge: 0.55;
-  transition: --cube-edge var(--motion-base) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .cube-stage:hover {
-    --cube-edge: 0.72;
-  }
-}
-.cube-stage[data-dragging="true"] {
-  --cube-edge: 0.9;
 }
 
 /* Stamped heading: shadow stack collapses as the text presses into it.

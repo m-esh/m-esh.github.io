@@ -72,7 +72,7 @@ export function ProjectGallery({
                 loading="lazy"
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-background/0 opacity-0 backdrop-blur-[1px] transition-all duration-300 group-hover:bg-background/30 group-hover:opacity-100">
+              <div className="absolute inset-0 flex items-center justify-center bg-background/0 opacity-0 backdrop-blur-[1px] transition-[background-color,border-color,color,opacity,transform] duration-200 group-hover:bg-background/30 group-hover:opacity-100">
                 <span className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-background/70 px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
                   <Search className="size-3.5" /> Zoom in
                 </span>
@@ -146,7 +146,7 @@ export function Lightbox({
       <div className="flex items-center justify-between gap-4 px-6 py-4 sm:px-8">
         <div className="flex flex-col">
           <span className="text-sm font-semibold tracking-tight">{item.title}</span>
-          <span className="font-mono text-xs text-muted-foreground">
+          <span className="text-sm tabular-nums text-muted-foreground">
             {index + 1} / {total}
           </span>
         </div>

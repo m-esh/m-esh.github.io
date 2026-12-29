@@ -9,7 +9,7 @@ export function Experience() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading
           title="Experience & Leadership"
-          description="Everything I've done so far. Select a node to read the role."
+          description="Everything I've done so far. Pick a role to read about it."
         />
 
         <div className="mt-10">

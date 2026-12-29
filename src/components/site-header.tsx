@@ -86,7 +86,7 @@ export function SiteHeader() {
       </AnimatePresence>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-[var(--motion-fast)]",
           // Legibility can't depend on backdrop-filter: where blur is missing
           // or disabled, a translucent bar lets body copy collide with the nav
           // labels. bg-background/90 stays readable on its own, and the blur
@@ -101,7 +101,7 @@ export function SiteHeader() {
             href="#top"
             onClick={(e) => handleNavigate(e, "#top")}
             aria-label="Back to top"
-            className="focus-ring group/logo inline-flex items-center gap-2.5 rounded-lg text-primary transition-transform active:scale-95"
+            className="focus-ring group/logo inline-flex h-11 items-center gap-2.5 rounded-lg text-primary transition-transform active:scale-95"
           >
             <RobotMark className="size-7" />
             <span className="font-display text-lg font-semibold tracking-tight text-foreground">
@@ -179,7 +179,7 @@ export function SiteHeader() {
                     onClick={(e) => handleNavigate(e, link.href)}
                     aria-current={active === link.href ? "true" : undefined}
                     className={cn(
-                      "focus-ring rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-[color,background-color,transform] duration-[var(--motion-fast)] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98]",
+                      "focus-ring rounded-lg px-3 py-3 text-left text-base font-medium transition-[color,background-color,transform] duration-[var(--motion-fast)] ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98]",
                       active === link.href
                         ? "bg-card text-foreground"
                         : "text-muted-foreground active:bg-card/60 active:text-foreground"

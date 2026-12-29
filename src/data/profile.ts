@@ -10,13 +10,11 @@ export const profile = {
   // and stays under ~160 characters so it isn't truncated.
   blurb:
     "Grade 12 student in Toronto headed for mechatronics engineering. I build things that move, sense, and respond, from competition robots to a drone you fly with your hand.",
-  // Hero display line. Deliberately does not repeat the location or the field:
-  // the eyebrow directly above it already reads "Toronto, Canada · Aspiring
-  // Mechatronics Engineer", so this says what I actually build instead.
+  // The hero's one sentence of introduction: who, where, and what I build.
   heroLine:
-    "I'm a Grade 12 student who builds robots, mechanisms, and the electronics that make them move.",
+    "I'm Mehrdad Shariatmadari, a Grade 12 student in Toronto who builds robots, mechanisms, and the electronics that make them move.",
   longBio: [
-    "I'm Mehrdad Shariatmadari, a Grade 12 student in Toronto aiming for mechatronics engineering, the place where mechanical design, electronics, and code have to meet.",
+    "I'm aiming for mechatronics engineering, the place where mechanical design, electronics, and code have to meet.",
     "Most of my time goes to FRC Team 7902, where I help lead the manufacturing subdivision and drive at competition. The rest goes into build projects: a music box and a wearable chopstick I designed on my own, a gesture-controlled drone I built with a friend, and lately two apps.",
     "The rest of the week is lifeguarding for the City of Toronto, tutoring, and playing in my school's music program. The Kalimbinator came out of that last one: I wanted a machine that could play a phrase I liked, so I spent six rounds of CAD working out how to make a drum pluck it.",
   ],
@@ -41,7 +39,7 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     org: "FRC Team 7902",
-    role: "Manufacturing Subdivision Vice Lead · Drive Team",
+    role: "Manufacturing Subdivision Vice Lead, Drive Team",
     period: "Jun 2025-present",
     location: "Markham, ON",
     summary:

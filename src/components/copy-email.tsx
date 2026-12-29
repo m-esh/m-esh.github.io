@@ -43,8 +43,8 @@ export function CopyEmail({ email, className }: { email: string; className?: str
         onClick={copy}
         aria-label={label}
         className={cn(
-          "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5",
-          "font-mono text-xs text-muted-foreground transition-colors duration-[var(--motion-base)]",
+          "focus-ring inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-4 py-3",
+          "text-sm text-muted-foreground transition-colors duration-[var(--motion-base)]",
           "hover:border-primary/40 hover:text-foreground",
           className
         )}

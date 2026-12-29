@@ -137,7 +137,7 @@ export function PartsDiagram({
             />
             <span
               className={cn(
-                "block size-2.5 rounded-full border transition-all duration-300",
+                "block size-2.5 rounded-full border transition-[background-color,border-color,color,opacity,transform] duration-200",
                 active === i
                   ? "scale-125 border-foreground bg-foreground"
                   : "border-foreground/50 bg-background/80"
@@ -162,7 +162,7 @@ export function PartsDiagram({
           >
             <span
               className={cn(
-                "flex w-fit items-center gap-2 rounded-xl border px-2.5 py-1.5 text-[0.7rem] font-semibold leading-tight backdrop-blur-md transition-all duration-300 sm:text-xs",
+                "flex w-fit items-center gap-2 rounded-xl border px-2.5 py-1.5 text-[0.7rem] font-semibold leading-tight backdrop-blur-md transition-[background-color,border-color,color,opacity,transform] duration-200 sm:text-xs",
                 active === i
                   ? "scale-105 border-foreground bg-foreground text-background"
                   : "border-border/60 bg-background/80 text-foreground"

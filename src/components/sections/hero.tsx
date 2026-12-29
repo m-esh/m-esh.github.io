@@ -3,7 +3,7 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 
 import { Magnetic } from "@/components/magnetic";
-import { HeroObject } from "@/components/hero-object";
+import { RingModel } from "@/components/ring-model";
 import { useScrollTo } from "@/components/smooth-scroll";
 import { profile } from "@/data/profile";
 
@@ -18,22 +18,10 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[92svh] flex-col justify-center overflow-hidden pt-16"
     >
-      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-12 lg:grid-cols-[1.15fr_1fr] lg:px-8">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-12 lg:grid-cols-[1.05fr_1fr] lg:px-8">
         <div className="flex flex-col justify-center">
-          <p className="animate-fade-up text-sm text-muted-foreground">
-            {profile.location} · {profile.tagline}
-          </p>
-
-          {/* The statement carries the hero instead of the name — it's the
-              first thing a visitor reads, in place of "Mehrdad
-              Shariatmadari". The full name still appears, once, at the top
-              of About. "hold" keeps the one accent from the line's original
-              spot further down the page, which this replaces. */}
-          <h1
-            style={{ animationDelay: "0.05s" }}
-            className="animate-fade-up mt-5 max-w-2xl text-balance font-display text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.08] tracking-tight"
-          >
-            Ideas are better when you can <span className="text-primary">hold</span> them
+          <h1 className="animate-fade-up max-w-2xl text-balance font-display text-[clamp(2.5rem,6.4vw,4.25rem)] font-semibold leading-[1.04] tracking-tight">
+            Ideas are better when you can hold them
           </h1>
 
           <p
@@ -55,7 +43,7 @@ export function Hero() {
               <button
                 type="button"
                 onClick={() => scrollTo("#about")}
-                className="focus-ring group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-base font-medium text-primary-foreground shadow-[inset_0_1px_0_0_oklch(1_0_0/0.28)] transition-[background-color,transform] duration-[var(--motion-base)] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-px hover:bg-primary/90 active:translate-y-0 active:scale-[0.98] active:duration-[var(--motion-fast)]"
+                className="focus-ring group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-base font-medium text-primary-foreground shadow-[inset_0_1px_0_0_oklch(1_0_0/0.28)] transition-[background-color,transform] duration-[var(--motion-base)] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-px hover:bg-primary/90 active:translate-y-0 active:scale-[0.98] active:duration-[var(--motion-fast)]"
               >
                 Read about me
                 <ArrowUpRight
@@ -75,14 +63,8 @@ export function Hero() {
           </div>
         </div>
 
-        <div
-          style={{ animationDelay: "0.3s" }}
-          className="animate-fade-up mt-4 flex justify-center lg:mt-0 lg:block"
-        >
-          <HeroObject />
-        </div>
+        <RingModel />
       </div>
-
     </section>
   );
 }

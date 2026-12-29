@@ -31,7 +31,7 @@ export function LocalTime({ className }: { className?: string }) {
   // reading as a broken clock; the label alone is honest until a real time
   // exists, and the time fades in beside it once the first tick lands.
   return (
-    <span className={cn("font-mono tabular-nums", className)} suppressHydrationWarning>
+    <span className={cn("tabular-nums", className)} suppressHydrationWarning>
       {time && <>{time} </>}
       <span className="text-muted-foreground">Toronto</span>
     </span>

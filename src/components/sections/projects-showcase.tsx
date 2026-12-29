@@ -2,11 +2,10 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { projects, type ProjectItem, type Shot } from "@/data/profile";
 import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 function Media({ shot, aspect, eager }: { shot: Shot; aspect: string; eager?: boolean }) {
@@ -36,21 +35,21 @@ function linkInfo(project: ProjectItem) {
     href,
     isInternal,
     cta: isInternal ? "View project" : (project.links?.[0]?.label ?? "Visit site"),
-    Arrow: isInternal ? ArrowRight : ArrowUpRight,
   };
 }
 
 function Cta({ project }: { project: ProjectItem }) {
-  const { href, isInternal, cta, Arrow } = linkInfo(project);
+  const { href, isInternal, cta } = linkInfo(project);
   if (!href) return null;
   return (
     <span className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
       {cta}
-      <Arrow
-        aria-hidden
-        className="size-4 shrink-0 transition-transform duration-[var(--motion-base)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-      {!isInternal && <span className="sr-only"> (opens The Blue Alliance in a new tab)</span>}
+      {!isInternal && (
+        <>
+          <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+          <span className="sr-only"> (opens The Blue Alliance in a new tab)</span>
+        </>
+      )}
     </span>
   );
 }
@@ -82,9 +81,9 @@ function CardLink({
 
 function Meta({ project }: { project: ProjectItem }) {
   return (
-    <p className="font-mono text-xs text-muted-foreground">
+    <p className="text-sm tabular-nums text-muted-foreground">
       {project.year}
-      {project.credit ? ` · ${project.credit}` : ""}
+      {project.credit ? `, ${project.credit.toLowerCase()}` : ""}
     </p>
   );
 }
@@ -123,7 +122,7 @@ function FeaturedProject({ project, eager }: { project: ProjectItem; eager?: boo
           <div className="flex flex-col gap-2 md:items-end md:text-right">
             <Meta project={project} />
             {/* One readable line instead of a row of outlined badges. */}
-            <p className="text-sm text-muted-foreground">{project.tags.join(" · ")}</p>
+            <p className="text-sm text-muted-foreground">{project.tags.join(", ")}</p>
             <div className="mt-1">
               <Cta project={project} />
             </div>
@@ -147,7 +146,7 @@ function CompactProject({ project }: { project: ProjectItem }) {
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
             {project.description}
           </p>
-          <p className="text-sm text-muted-foreground">{project.tags.join(" · ")}</p>
+          <p className="text-sm text-muted-foreground">{project.tags.join(", ")}</p>
           <div className="mt-auto pt-2">
             <Cta project={project} />
           </div>
@@ -185,7 +184,7 @@ export function ProjectsShowcase() {
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading title="Projects" />
 
-        <Reveal delay={0.08} className="mt-12 flex flex-col gap-14 sm:gap-16">
+        <div className="mt-12 flex flex-col gap-14 sm:gap-16">
           {featured.map((project, i) => (
             <div
               key={project.title}
@@ -197,7 +196,7 @@ export function ProjectsShowcase() {
           <CompactGroup items={apps} />
           <CompactGroup label="More builds" items={builds} />
           <CompactGroup label="Other work" items={other} />
-        </Reveal>
+        </div>
       </div>
     </section>
   );

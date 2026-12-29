@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-Recruiters, admissions reviewers, robotics mentors, and employers evaluating Mehrdad Shariatmadari, a grade 11 student in Toronto aiming for mechatronics engineering. They arrive from a resume link or LinkedIn, skim in under two minutes, and decide whether the work is real.
+Recruiters, admissions reviewers, robotics mentors, and employers evaluating Mehrdad Shariatmadari, a Grade 12 student in Toronto aiming for mechatronics engineering. They arrive from a resume link or LinkedIn, skim in under two minutes, and decide whether the work is real.
 
 ## Product Purpose
 
@@ -27,7 +27,7 @@ Precise, hands-on, understated. The voice of someone who builds physical things 
 1. **Engineered, not decorated.** Visual interest comes from typography, spacing, and real project artifacts, never from ambient effects.
 2. **Show the work.** Projects lead with actual assets: CAD sheets, renders, working-demo video. No abstractions where a real image exists.
 3. **Quiet surfaces, loud content.** Near-black canvas, neutral borders, restrained accent use; the name, the roles, and the builds carry the page.
-4. **Motion earns its place.** One orchestrated intro (name build-out), restrained scroll reveals, swipeable experience deck. Reduced motion is always respected.
+4. **Motion earns its place.** One orchestrated intro (name build-out), the Chopstick Ring unfolding once in the hero, the experience orbit. Reduced motion is always respected.
 5. **Specific beats general.** Copy names real teams (FRC 7902), real pieces (Come Sunday), real dimensions (208 mm tip-to-ring).
 
 ## Accessibility & Inclusion

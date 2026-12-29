@@ -28,7 +28,7 @@ export default function KalimbinatorPage() {
         <section className="relative overflow-hidden py-20 sm:py-28">
           <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
-              Independent Study · 2026
+              Independent Study, 2026
             </span>
             <h1 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
               Kalimbinator

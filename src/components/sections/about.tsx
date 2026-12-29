@@ -1,6 +1,5 @@
 import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/reveal";
 
 export function About() {
   return (
@@ -11,13 +10,13 @@ export function About() {
         {/* Single column, capped at a readable measure. The bio used to sit in
             a two-column grid beside a "Right now" card; without it, running
             the prose the full container width would be far too wide to read. */}
-        <Reveal delay={0.08} className="mt-10 flex max-w-3xl flex-col gap-6">
+        <div className="mt-10 flex max-w-3xl flex-col gap-6">
           {profile.longBio.map((paragraph, i) => (
             <p key={i} className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               {paragraph}
             </p>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );

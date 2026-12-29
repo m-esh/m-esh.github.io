@@ -31,7 +31,7 @@ export default function DronePage() {
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.15fr_minmax(0,26rem)] lg:px-8">
             <div className="flex flex-col gap-5">
             <span className="text-sm text-muted-foreground">
-              Built with a friend · 2026
+              Built with a friend, 2026
             </span>
             {/* The hyphen is a break opportunity, so the title kept splitting
                 as "Gesture-" / "Controlled Drone". The compound is held
