@@ -3,15 +3,8 @@
 import * as React from "react";
 
 import type { RingScene } from "@/components/ring-scene";
+import { reducedMotion, useRingDrag } from "@/components/use-ring-drag";
 import { cn } from "@/lib/utils";
-
-const RADIANS_PER_PIXEL = 0.009;
-const TAP_DISTANCE = 8;
-const KEY_TURN = Math.PI / 12;
-
-type Drag = { x: number; y: number; moved: number; time: number; vx: number; vy: number };
-
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // The Chopstick Ring in the hero: drag to turn it, tap or press the button to
 // fold it. It unfolds once when it's first seen, then only moves when asked.
@@ -19,7 +12,6 @@ export function RingModel() {
   const stage = React.useRef<HTMLDivElement>(null);
   const canvas = React.useRef<HTMLCanvasElement>(null);
   const ring = React.useRef<RingScene | null>(null);
-  const drag = React.useRef<Drag | null>(null);
   const [status, setStatus] = React.useState<"loading" | "ready" | "failed">("loading");
   const [open, setOpen] = React.useState(true);
 
@@ -75,50 +67,7 @@ export function RingModel() {
     setOpen(!open);
   };
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (!e.isPrimary || e.button !== 0) return;
-    // Touch isn't captured: vertical swipes still belong to the page.
-    if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, moved: 0, time: e.timeStamp, vx: 0, vy: 0 };
-    ring.current?.turn(0, 0);
-  };
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d || !e.isPrimary) return;
-    const dx = e.clientX - d.x;
-    const dy = e.pointerType === "mouse" ? e.clientY - d.y : 0;
-    const dt = Math.max(e.timeStamp - d.time, 1) / 1000;
-    d.vx = d.vx * 0.6 + (dx / dt) * 0.4;
-    d.vy = d.vy * 0.6 + (dy / dt) * 0.4;
-    d.moved += Math.abs(dx) + Math.abs(e.clientY - d.y);
-    d.x = e.clientX;
-    d.y = e.clientY;
-    d.time = e.timeStamp;
-    ring.current?.turn(dx * RADIANS_PER_PIXEL, dy * RADIANS_PER_PIXEL);
-  };
-
-  const onPointerUp = (e: React.PointerEvent) => {
-    const d = drag.current;
-    drag.current = null;
-    if (!d) return;
-    if (d.moved < TAP_DISTANCE) return toggle();
-    // A pause before letting go means "leave it there", not a flick.
-    if (e.timeStamp - d.time > 80 || reducedMotion()) return;
-    ring.current?.coast(d.vx * RADIANS_PER_PIXEL, d.vy * RADIANS_PER_PIXEL);
-  };
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    const turn = {
-      ArrowLeft: [-KEY_TURN, 0],
-      ArrowRight: [KEY_TURN, 0],
-      ArrowUp: [0, -KEY_TURN],
-      ArrowDown: [0, KEY_TURN],
-    }[e.key];
-    if (!turn) return;
-    e.preventDefault();
-    ring.current?.turn(turn[0], turn[1]);
-  };
+  const dragHandlers = useRingDrag(ring, toggle);
 
   return (
     <div className="flex flex-col">
@@ -127,11 +76,7 @@ export function RingModel() {
         role="group"
         tabIndex={status === "ready" ? 0 : undefined}
         aria-label="3D model of the Chopstick Ring. Use the arrow keys to turn it."
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => (drag.current = null)}
-        onKeyDown={onKeyDown}
+        {...dragHandlers}
         className="focus-ring relative h-[19rem] w-full cursor-grab touch-pan-y select-none rounded-xl active:cursor-grabbing sm:h-[26rem] lg:h-[31rem]"
       >
         <canvas

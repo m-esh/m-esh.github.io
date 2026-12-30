@@ -28,7 +28,7 @@ export default function FirstLightPage() {
             project, so it gets a full-width slot of its own immediately
             below instead of being squeezed into a side column at 16:9. */}
         <section className="relative overflow-hidden py-16 sm:py-20">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
               May 2025
             </span>
@@ -70,7 +70,7 @@ export default function FirstLightPage() {
 
         {/* Watch */}
         <section id="watch" className="relative scroll-mt-16 py-8 sm:py-10">
-          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <div className="overflow-hidden rounded-xl bg-black">
               <video
                 src="/projects/first-light/ad.mp4"
@@ -89,7 +89,7 @@ export default function FirstLightPage() {
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <div className="flex max-w-2xl flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The idea
+                A product ad for English class
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 An English class assignment gave me the brief: make a
@@ -124,16 +124,7 @@ export default function FirstLightPage() {
         {/* Closing */}
         <section className="relative py-16 sm:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="max-w-2xl pt-8">
-              <p className="leading-relaxed text-muted-foreground">
-                First thing I&apos;ve finished that never touched a 3D
-                printer. Same instinct, aimed at a screen instead of a
-                bench.
-              </p>
-            </div>
-            <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/drone", label: "Gesture-Controlled Drone" }} />
-            </div>
+            <CaseStudyFooter next={{ href: "/projects/drone", label: "Gesture-Controlled Drone" }} />
           </div>
         </section>
       </main>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { TiltCard } from "@/components/tilt-card";
 import { projectMetadata } from "@/lib/project-metadata";
+import { CaseFigure } from "@/components/case-figure";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -107,7 +108,7 @@ export default function DronePage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:px-8">
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The idea
+                Flying without sticks
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 Conventional drone controllers typically use two sticks, and
@@ -120,7 +121,7 @@ export default function DronePage() {
             </div>
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The system
+                From finger curl to motor
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 Three flex sensors and a motion sensor on a glove read your hand
@@ -128,7 +129,9 @@ export default function DronePage() {
                 orientation into the same channel commands a normal transmitter
                 would send, and streams them wirelessly to a receiver board
                 riding the drone, where a Betaflight flight controller turns
-                them into motor output.
+                them into motor output. We made the frame, glove, wiring and
+                glove firmware. The motors, flight controller and Betaflight
+                are off the shelf.
               </p>
             </div>
           </div>
@@ -150,7 +153,15 @@ export default function DronePage() {
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="The printed frame"
+                caption={
+                  <>
+                    Motors mounted and wired, with the four prop ducts printed
+                    directly into the frame instead of bolted on afterward.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[16/10]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -159,18 +170,17 @@ export default function DronePage() {
                     className="size-full object-cover"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    The printed frame
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Motors mounted and wired, with the four prop ducts printed
-                    directly into the frame instead of bolted on afterward.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
 
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="The brains"
+                caption={
+                  <>
+                    A whoop-class all-in-one flight controller sits dead center,
+                    running Betaflight and driving all four motors.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[16/10]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -179,16 +189,7 @@ export default function DronePage() {
                     className="size-full object-cover"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    The brains
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    A whoop-class all-in-one flight controller sits dead center,
-                    running Betaflight and driving all four motors.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
             </div>
           </div>
         </section>
@@ -208,7 +209,16 @@ export default function DronePage() {
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="The glove"
+                caption={
+                  <>
+                    Flex sensors run down the fingers and the electronics ride
+                    the back of the hand, so the controller is light enough to
+                    wear and goes wherever your hand does.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[16/10]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -217,19 +227,18 @@ export default function DronePage() {
                     className="size-full object-cover"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    The glove
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Flex sensors run down the fingers and the electronics ride
-                    the back of the hand, so the controller is light enough to
-                    wear and goes wherever your hand does.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
 
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="Sensor wiring"
+                caption={
+                  <>
+                    Each flex sensor pairs with an inline resistor to form a
+                    voltage divider, soldered point-to-point and strain-relieved
+                    with tape so the wiring survives a clenched fist.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[16/10]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -238,17 +247,7 @@ export default function DronePage() {
                     className="size-full object-cover"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    Sensor wiring
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Each flex sensor pairs with an inline resistor to form a
-                    voltage divider, soldered point-to-point and strain-relieved
-                    with tape so the wiring survives a clenched fist.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
             </div>
           </div>
         </section>
@@ -265,10 +264,21 @@ export default function DronePage() {
               calibrating each flex sensor&apos;s range in the firmware, then
               watching the receiver tab in Betaflight Configurator move as
               fingers curled, until every channel tracked the way a real
-              transmitter&apos;s would.
+              transmitter&apos;s would. It lifts off now, but we can&apos;t
+              fly it reliably on gestures alone yet.
             </p>
 
-            <div className="mt-10 flex flex-col overflow-hidden rounded-xl bg-card/70 sm:mx-auto sm:max-w-2xl">
+            <div className="mt-10 grid items-start gap-x-6 gap-y-10 sm:grid-cols-[1.9fr_1fr]">
+            <CaseFigure
+              title="Betaflight setup"
+              caption={
+                <>
+                  The receiver tab in Betaflight Configurator, with each bar
+                  moving as a finger curls, the same channel mapping any new
+                  transmitter goes through.
+                </>
+              }
+            >
               <video
                 src="/projects/drone/betaflight-tuning.mp4"
                 className="aspect-[16/10] w-full bg-black object-contain"
@@ -277,19 +287,17 @@ export default function DronePage() {
                 playsInline
                 preload="metadata"
               />
-              <div className="flex flex-col gap-1 p-6">
-                <span className="text-sm font-medium text-foreground">
-                  Betaflight setup
-                </span>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  The receiver tab in Betaflight Configurator, with each bar
-                  moving as a finger curls, the same channel mapping any new
-                  transmitter goes through.
-                </p>
-              </div>
-            </div>
+            </CaseFigure>
 
-            <div className="mx-auto mt-10 flex max-w-sm flex-col overflow-hidden rounded-xl bg-card/70">
+            <CaseFigure
+              title="First lift-off"
+              caption={
+                <>
+                  Launching from an open palm: props spin up and the drone climbs
+                  off the hand under its own power.
+                </>
+              }
+            >
               <video
                 src="/projects/drone/flight-demo.mp4"
                 className="aspect-[9/16] w-full object-cover"
@@ -297,15 +305,7 @@ export default function DronePage() {
                 playsInline
                 preload="metadata"
               />
-              <div className="flex flex-col gap-1 p-6">
-                <span className="text-sm font-medium text-foreground">
-                  First lift-off
-                </span>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Launching from an open palm: props spin up and the drone climbs
-                  off the hand under its own power.
-                </p>
-              </div>
+            </CaseFigure>
             </div>
           </div>
         </section>
@@ -313,23 +313,7 @@ export default function DronePage() {
         {/* Closing */}
         <section className="relative py-16 sm:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="max-w-2xl pt-8">
-              <p className="leading-relaxed text-muted-foreground">
-                It lifts off, and the glove&apos;s channels move in Betaflight
-                the way a transmitter&apos;s would. Flying it on gestures alone,
-                reliably, is still ahead of us. What we built ourselves is the
-                frame, the glove, the wiring, and the firmware that turns a
-                bending finger into a channel value; the motors, the flight
-                controller, and Betaflight itself are off-the-shelf parts we
-                integrated. It&apos;s still the most end-to-end project either
-                of us has taken on: mechanical design, electronics, firmware,
-                and flight tuning all have to work at once, or nothing leaves
-                the ground.
-              </p>
-            </div>
-            <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/teachassist", label: "Teach Assist++" }} />
-            </div>
+            <CaseStudyFooter next={{ href: "/projects/teachassist", label: "Teach Assist++" }} />
           </div>
         </section>
       </main>

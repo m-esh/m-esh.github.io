@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { TiltCard } from "@/components/tilt-card";
 import { FlashlightImage } from "@/components/flashlight-image";
 import { projectMetadata } from "@/lib/project-metadata";
+import { CaseFigure } from "@/components/case-figure";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -31,7 +32,7 @@ export default function SightlinePage() {
             full-width "Look" section right below instead of being cropped
             into a side column. */}
         <section className="relative overflow-hidden py-16 sm:py-20">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
               June 2026
             </span>
@@ -71,25 +72,33 @@ export default function SightlinePage() {
         <section id="look" className="relative scroll-mt-16 py-8 sm:py-10">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <div className="grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="Title screen"
+                caption={
+                  <>
+                    The game&apos;s own title card. Like every sprite and
+                    background in Sightline, it&apos;s AI-generated art
+                    (ChatGPT), not photography or hand-drawn work.
+                  </>
+                }
+              >
                 <FlashlightImage
                   src="/projects/sightline/poster.jpg"
                   alt="Sightline title screen: two SWAT operators breaching a dark doorway with a flashlight beam, tagline 'Fear what you cannot see'"
                   className="aspect-[4/3]"
                 />
-                <div className="flex flex-col gap-2 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    Title screen
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    The game&apos;s own title card. Like every sprite and
-                    background in Sightline, it&apos;s AI-generated art
-                    (ChatGPT), not photography or hand-drawn work.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
 
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="Actual gameplay"
+                caption={
+                  <>
+                    What you actually see while playing: everything outside
+                    the flashlight cone, walls, furniture, enemies, is
+                    simply black until it crosses the beam.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[4/3]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -98,17 +107,7 @@ export default function SightlinePage() {
                     className="size-full object-cover"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-2 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    Actual gameplay
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    What you actually see while playing: everything outside
-                    the flashlight cone, walls, furniture, enemies, is
-                    simply black until it crosses the beam.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
             </div>
           </div>
         </section>
@@ -118,7 +117,7 @@ export default function SightlinePage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:px-8">
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The idea
+                Ready or Not, from above
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 I&apos;d been playing a lot of Ready or Not, a slow, tense
@@ -131,7 +130,7 @@ export default function SightlinePage() {
             </div>
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The build
+                One house, eleven enemies
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 Just me, start to finish. One world, one house, eleven
@@ -193,7 +192,7 @@ export default function SightlinePage() {
         <section id="process" className="relative scroll-mt-16 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              Built in Greenfoot
+              What I wrote and what I borrowed
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
               Every enemy is a Grunt, built off one shared Enemy class that
@@ -215,17 +214,7 @@ export default function SightlinePage() {
         {/* Closing */}
         <section className="relative py-16 sm:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="max-w-2xl pt-8">
-              <p className="leading-relaxed text-muted-foreground">
-                Picking one mechanic and building everything else around it
-                turned out to be the easy part. Getting the raycasting, the
-                collision, and eleven enemies to all behave at once was the
-                actual class.
-              </p>
-            </div>
-            <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/first-light", label: "iPhone Commercial" }} />
-            </div>
+            <CaseStudyFooter next={{ href: "/projects/first-light", label: "iPhone Commercial" }} />
           </div>
         </section>
       </main>

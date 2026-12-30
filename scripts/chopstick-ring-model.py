@@ -66,8 +66,11 @@ ring = (
     .fillet(0.8)
 )
 
-# Sheets 5 and 6: pivot pin heads and the bushing between them.
-pin = cyl(4, -5, 5).union(cyl(6, -6, -5)).union(cyl(6, 5, 6)).edges("%CIRCLE").edges("<Z or >Z").fillet(0.3)
+# Sheet 5: 6 mm head, 1.5 mm shaft. It slides into the bushing from one side.
+pin = cyl(6, 5, 6).edges(">Z").fillet(0.3).union(cyl(1.5, -4, 5))
+
+# Sheet 6: 6 mm flange on a 3.8 mm sleeve, bored 2.8 mm and closed at the flange.
+bushing = cyl(6, -6, -5).edges("<Z").fillet(0.3).union(cyl(3.8, -5, 4)).cut(cyl(2.8, -5.5, 4))
 
 
 def mesh(part):
@@ -82,7 +85,7 @@ def overlap(a, b):
 
 
 scene = trimesh.Scene()
-for name, part in {"bracket": bracket, "arm": arm, "ring": ring, "pin": pin}.items():
+for name, part in {"bracket": bracket, "arm": arm, "ring": ring, "pin": pin, "bushing": bushing}.items():
     m = mesh(part)
     _ = m.vertex_normals
     scene.add_geometry(m, node_name=name, geom_name=name)

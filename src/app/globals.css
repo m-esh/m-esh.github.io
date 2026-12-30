@@ -258,40 +258,6 @@ html[data-intro-playing] {
   overflow: hidden;
 }
 
-/* Stamped heading: shadow stack collapses as the text presses into it.
-   CSS-only so the giant h2 never repaints from per-frame JS. */
-.text-stamp {
-  display: inline-block;
-  /* Restrained: a short offset ramp in muted greens, no outer glow. The old
-     stack ran 14px deep with a blurred halo, which read as neon rather than
-     letterpress and fought the rest of the page for attention. */
-  text-shadow:
-    1px 1px 0 var(--stamp-1, #240016),
-    2px 2px 0 var(--stamp-2, #43002d),
-    3px 3px 0 var(--stamp-3, #660046);
-  transition:
-    text-shadow var(--motion-base) var(--ease-out),
-    transform var(--motion-base) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .text-stamp:hover {
-    transform: translate(3px, 3px);
-    text-shadow:
-      0 0 0 var(--stamp-1, #240016),
-      0 0 0 var(--stamp-2, #43002d),
-      0 0 0 var(--stamp-3, #660046);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .text-stamp,
-  .text-stamp:hover {
-    text-shadow: none;
-    transform: none;
-  }
-}
-
 /* Sightline title art: hover puts the lights out and the cursor holds the
    flashlight. Lit normally everywhere the effect wouldn't work well. */
 .flashlight-room {

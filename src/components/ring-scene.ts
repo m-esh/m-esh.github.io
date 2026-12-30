@@ -1,5 +1,7 @@
 import {
   AmbientLight,
+  Box3,
+  BufferGeometry,
   Color,
   DirectionalLight,
   Group,
@@ -9,7 +11,9 @@ import {
   PerspectiveCamera,
   PMREMGenerator,
   Quaternion,
+  Raycaster,
   Scene,
+  Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -21,12 +25,28 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 // with the hinge at the origin.
 const MODEL = "/models/chopstick-ring.glb";
 
-const COLORS: Record<string, string> = {
+const COLORS = {
   bracket: "#4b4c54",
   arm: "#4b4c54",
   ring: "#e4dfd2",
   pin: "#a4a5ad",
+  bushing: "#a4a5ad",
 };
+
+export type RingPart = keyof typeof COLORS;
+
+// How far each part slides out when the ring is taken apart, in millimetres.
+// Each one leaves the way it was really assembled.
+const APART: Record<RingPart, Vector3> = {
+  bracket: new Vector3(0, 0, 0),
+  arm: new Vector3(26, 0, 0),
+  ring: new Vector3(0, -16, 0),
+  pin: new Vector3(0, 0, 30),
+  bushing: new Vector3(0, 0, -30),
+};
+
+// A finger is wider than the pin, so a tap that just misses still counts.
+const NEARBY = [0, 7, 14];
 
 const X = new Vector3(1, 0, 0);
 const Y = new Vector3(0, 1, 0);
@@ -34,6 +54,10 @@ const Z = new Vector3(0, 0, 1);
 
 export type RingScene = {
   setOpen: (open: boolean, instant?: boolean) => void;
+  setApart: (apart: boolean, instant?: boolean) => void;
+  /** The part under a point in the viewport, if any. */
+  partAt: (clientX: number, clientY: number) => RingPart | null;
+  highlight: (part: RingPart | null) => void;
   /** Turn by radians, as if dragged right and down. */
   turn: (right: number, down: number) => void;
   /** Keep turning after a flick, in radians per second. */
@@ -41,7 +65,37 @@ export type RingScene = {
   dispose: () => void;
 };
 
-export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingScene> {
+type Options = {
+  /** Resting angle: turns about Z, then X, then Y, in radians. */
+  pose?: [number, number, number];
+  /** Keep the parts filling the canvas as they turn and separate. */
+  fit?: boolean;
+};
+
+/** A critically damped value that chases its target. */
+class Spring {
+  value = 0;
+  target = 0;
+  private speed = 0;
+
+  step(dt: number) {
+    this.speed += ((this.target - this.value) * 70 - this.speed * 16.5) * dt;
+    this.value += this.speed * dt;
+    if (Math.abs(this.target - this.value) < 0.0005 && Math.abs(this.speed) < 0.002) this.jump();
+  }
+  jump() {
+    this.value = this.target;
+    this.speed = 0;
+  }
+  get moving() {
+    return this.value !== this.target || this.speed !== 0;
+  }
+}
+
+export async function createRingScene(
+  canvas: HTMLCanvasElement,
+  { pose = [0.8, 0.5, -0.42], fit = false }: Options = {}
+): Promise<RingScene> {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.toneMapping = NeutralToneMapping;
 
@@ -62,14 +116,22 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
   pink.position.set(120, -220, 90);
   scene.add(key, pink);
 
+  type PartMesh = Mesh<BufferGeometry, MeshStandardMaterial>;
+  const meshes = new Map<RingPart, PartMesh>();
   const gltf = await new GLTFLoader().loadAsync(MODEL);
   const model = gltf.scene;
   model.traverse((node) => {
     if (!(node instanceof Mesh)) return;
-    const name = node.name in COLORS ? node.name : (node.parent?.name ?? "");
-    node.material = new MeshStandardMaterial({ color: COLORS[name] ?? COLORS.arm, roughness: 0.42 });
+    const name = (node.name in COLORS ? node.name : node.parent?.name) as RingPart;
+    node.material = new MeshStandardMaterial({
+      color: COLORS[name],
+      roughness: 0.42,
+      emissive: "#ff2fae",
+      emissiveIntensity: 0,
+    });
+    node.geometry.computeBoundingBox();
+    meshes.set(name, node as PartMesh);
   });
-  const arm = model.getObjectByName("arm");
 
   // `held` carries every turn the visitor makes; `model` slides inside it so
   // the object stays centred while its length changes.
@@ -77,13 +139,12 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
   held.add(model);
   scene.add(held);
   held.quaternion
-    .setFromAxisAngle(Z, 0.8)
-    .multiply(new Quaternion().setFromAxisAngle(X, 0.5))
-    .multiply(new Quaternion().setFromAxisAngle(Y, -0.42));
+    .setFromAxisAngle(Z, pose[0])
+    .multiply(new Quaternion().setFromAxisAngle(X, pose[1]))
+    .multiply(new Quaternion().setFromAxisAngle(Y, pose[2]));
 
-  let open = 0;
-  let openTarget = 0;
-  let openSpeed = 0;
+  const open = new Spring();
+  const apart = new Spring();
   let spinRight = 0;
   let spinDown = 0;
   let frame = 0;
@@ -96,9 +157,49 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
     held.quaternion.normalize();
   };
 
+  const slope = Math.tan((camera.fov * Math.PI) / 360);
+  const bounds = new Box3();
+  const box = new Box3();
+
+  // Centre the parts in view and back the camera off just far enough to show
+  // every corner. Centring depends on distance, so it takes a few passes.
+  const frameParts = () => {
+    bounds.makeEmpty();
+    for (const mesh of meshes.values()) {
+      mesh.updateMatrix();
+      bounds.union(box.copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrix));
+    }
+    bounds.getCenter(model.position).negate();
+    held.updateMatrixWorld(true);
+
+    const corners: Vector3[] = [];
+    for (const mesh of meshes.values()) {
+      const { min, max } = mesh.geometry.boundingBox!;
+      for (let i = 0; i < 8; i++) {
+        const corner = new Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z);
+        corners.push(corner.applyMatrix4(mesh.matrixWorld));
+      }
+    }
+    const across = slope * camera.aspect;
+    let [x, y, z] = [0, 0, 0];
+    for (let pass = 0; pass < 4; pass++) {
+      z = Math.max(
+        ...corners.map((c) => c.z + 1.06 * Math.max(Math.abs(c.x - x) / across, Math.abs(c.y - y) / slope))
+      );
+      const xs = corners.map((c) => (c.x - x) / (z - c.z));
+      const ys = corners.map((c) => (c.y - y) / (z - c.z));
+      x += ((Math.min(...xs) + Math.max(...xs)) / 2) * z;
+      y += ((Math.min(...ys) + Math.max(...ys)) / 2) * z;
+    }
+    camera.position.set(x, y, z);
+  };
+
   const draw = () => {
-    if (arm) arm.rotation.z = (1 - open) * Math.PI;
-    model.position.set(75 - 125 * open, 6 + 3 * open, 0);
+    for (const [name, mesh] of meshes) mesh.position.copy(APART[name]).multiplyScalar(apart.value);
+    const arm = meshes.get("arm");
+    if (arm) arm.rotation.z = (1 - open.value) * Math.PI;
+    if (fit) frameParts();
+    else model.position.set(75 - 125 * open.value, 6 + 3 * open.value, 0);
     renderer.render(scene, camera);
   };
 
@@ -107,27 +208,48 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
     const dt = Math.min((now - last) / 1000, 1 / 30);
     last = now;
 
-    openSpeed += ((openTarget - open) * 70 - openSpeed * 16.5) * dt;
-    open += openSpeed * dt;
+    open.step(dt);
+    apart.step(dt);
     const drag = Math.exp(-3.2 * dt);
     rotate(spinRight * dt, spinDown * dt);
     spinRight *= drag;
     spinDown *= drag;
 
-    const folding = Math.abs(openTarget - open) > 0.0005 || Math.abs(openSpeed) > 0.002;
-    if (!folding) {
-      open = openTarget;
-      openSpeed = 0;
-    }
     const spinning = Math.hypot(spinRight, spinDown) > 0.01;
     draw();
-    frame = folding || spinning ? requestAnimationFrame(tick) : 0;
+    frame = open.moving || apart.moving || spinning ? requestAnimationFrame(tick) : 0;
   };
 
   const run = () => {
     if (frame) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
+  };
+
+  const setSpring = (spring: Spring, to: boolean, instant?: boolean) => {
+    spring.target = to ? 1 : 0;
+    if (!instant) return run();
+    spring.jump();
+    draw();
+  };
+
+  const raycaster = new Raycaster();
+  const partAt = (clientX: number, clientY: number) => {
+    const rect = canvas.getBoundingClientRect();
+    for (const radius of NEARBY) {
+      for (let i = 0; i < (radius ? 8 : 1); i++) {
+        const angle = (i * Math.PI) / 4;
+        const x = clientX + radius * Math.cos(angle) - rect.left;
+        const y = clientY + radius * Math.sin(angle) - rect.top;
+        raycaster.setFromCamera(
+          new Vector2((x / rect.width) * 2 - 1, 1 - (y / rect.height) * 2),
+          camera
+        );
+        const [hit] = raycaster.intersectObjects([...meshes.values()], false);
+        for (const [name, mesh] of meshes) if (hit?.object === mesh) return name;
+      }
+    }
+    return null;
   };
 
   const resize = () => {
@@ -137,8 +259,7 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Far enough back that the full 208 mm fits at any angle it's turned to.
-    const half = Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect);
-    camera.position.z = 106 / half;
+    camera.position.z = 106 / (slope * Math.min(1, camera.aspect));
     camera.updateProjectionMatrix();
     draw();
   };
@@ -147,13 +268,17 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
   resize();
 
   return {
-    setOpen(next, instant) {
-      openTarget = next ? 1 : 0;
-      if (instant) {
-        open = openTarget;
-        openSpeed = 0;
-        draw();
-      } else run();
+    setOpen: (next, instant) => setSpring(open, next, instant),
+    setApart: (next, instant) => setSpring(apart, next, instant),
+    partAt,
+    highlight(part) {
+      for (const [name, mesh] of meshes) {
+        // The light is already pink, so dimming the rest reads better than a glow.
+        const dim = part !== null && name !== part;
+        mesh.material.color.set(COLORS[name]).multiplyScalar(dim ? 0.2 : 1);
+        mesh.material.emissiveIntensity = name === part ? 0.3 : 0;
+      }
+      if (!frame) draw();
     },
     turn(right, down) {
       spinRight = 0;
@@ -169,11 +294,10 @@ export async function createRingScene(canvas: HTMLCanvasElement): Promise<RingSc
     dispose() {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      model.traverse((node) => {
-        if (!(node instanceof Mesh)) return;
-        node.geometry.dispose();
-        (node.material as MeshStandardMaterial).dispose();
-      });
+      for (const mesh of meshes.values()) {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+      }
       environment.dispose();
       renderer.dispose();
     },

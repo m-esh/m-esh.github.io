@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { projectMetadata } from "@/lib/project-metadata";
+import { CaseCaption } from "@/components/case-figure";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 import { PhoneGallery } from "@/components/phone-gallery";
@@ -10,7 +11,7 @@ import { NeedCalculator } from "./need-calculator";
 const sections = [
   { id: "features", label: "Features" },
   { id: "try", label: "Try it" },
-  { id: "more", label: "And more" },
+  { id: "more", label: "More" },
   { id: "story", label: "Story" },
 ];
 
@@ -28,7 +29,7 @@ export default function TeachAssistPage() {
 
       <main className="flex-1 pt-16">
         <section className="relative overflow-hidden py-16 sm:py-20">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
               2026
             </span>
@@ -59,7 +60,7 @@ export default function TeachAssistPage() {
         </section>
 
         <section id="features" className="relative scroll-mt-16 py-8 sm:py-10">
-          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <PhoneGallery
               shots={[
                 {
@@ -107,7 +108,7 @@ export default function TeachAssistPage() {
               ]}
             />
             <figure className="mt-12 flex flex-col gap-4 sm:mt-16">
-              <div className="overflow-hidden rounded-2xl border border-border/60 bg-black">
+              <div className="overflow-hidden rounded-xl border border-border/60 bg-black">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/projects/teachassist/computer.jpg"
@@ -119,15 +120,10 @@ export default function TeachAssistPage() {
                   className="h-auto w-full"
                 />
               </div>
-              <figcaption className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-foreground">
-                  On a computer
-                </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
-                  The same app spreads out to fill the window, with a sidebar
-                  and keyboard support.
-                </span>
-              </figcaption>
+              <CaseCaption title="On a computer">
+                The same app spreads out to fill the window, with a sidebar
+                and keyboard support.
+              </CaseCaption>
             </figure>
             <p className="mt-8 text-sm text-muted-foreground">
               All marks in these screenshots are demo marks, not mine.
@@ -136,7 +132,7 @@ export default function TeachAssistPage() {
         </section>
 
         <section id="try" className="relative scroll-mt-16 py-16 sm:py-20">
-          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               What do I need?
             </h2>
@@ -152,7 +148,7 @@ export default function TeachAssistPage() {
         <section id="more" className="relative scroll-mt-16 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              And more
+              Widgets, Face ID and the rest
             </h2>
             <div className="mt-8">
               <FeatureGrid

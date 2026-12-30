@@ -8,7 +8,7 @@ import { FeatureGrid } from "@/components/feature-grid";
 
 const sections = [
   { id: "features", label: "Features" },
-  { id: "more", label: "And more" },
+  { id: "more", label: "More" },
   { id: "story", label: "Story" },
 ];
 
@@ -26,7 +26,7 @@ export default function CladPage() {
 
       <main className="flex-1 pt-16">
         <section className="relative overflow-hidden py-16 sm:py-20">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
               November 2026
             </span>
@@ -56,7 +56,7 @@ export default function CladPage() {
         </section>
 
         <section id="features" className="relative scroll-mt-16 py-8 sm:py-10">
-          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <PhoneGallery
               shots={[
                 {
@@ -109,7 +109,7 @@ export default function CladPage() {
         <section id="more" className="relative scroll-mt-16 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              And more
+              Laundry, hairstyles and the rest
             </h2>
             <div className="mt-8">
               <FeatureGrid

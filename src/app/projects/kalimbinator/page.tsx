@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { TiltCard } from "@/components/tilt-card";
 import { projectMetadata } from "@/lib/project-metadata";
+import { CaseFigure } from "@/components/case-figure";
 import { CaseStudyNav } from "@/components/case-study-nav";
 import { CaseStudyFooter } from "@/components/case-study-footer";
 
@@ -25,8 +26,8 @@ export default function KalimbinatorPage() {
 
       <main className="flex-1 pt-16">
         {/* Hero */}
-        <section className="relative overflow-hidden py-20 sm:py-28">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-6 lg:px-8">
+        <section className="relative overflow-hidden py-16 sm:py-20">
+          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-6 lg:px-8">
             <span className="text-sm text-muted-foreground">
               Independent Study, 2026
             </span>
@@ -67,7 +68,7 @@ export default function KalimbinatorPage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:px-8">
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The idea
+                A music box that plays <em>Come Sunday</em>
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 I wanted to build a device that could play a piece of music on its
@@ -81,7 +82,7 @@ export default function KalimbinatorPage() {
             </div>
             <div className="flex flex-col gap-4">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                The approach
+                Starting from a real kalimba
               </h2>
               <p className="leading-relaxed text-muted-foreground">
                 I sourced a kalimba sized to fit my printer&apos;s build plate,
@@ -111,7 +112,15 @@ export default function KalimbinatorPage() {
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="CAD render"
+                caption={
+                  <>
+                    The sixth and final model, with the crank, the pegged drum and
+                    the shell that holds the kalimba.
+                  </>
+                }
+              >
                 <TiltCard className="aspect-[16/10]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -120,20 +129,18 @@ export default function KalimbinatorPage() {
                     className="size-full bg-secondary/40 object-contain p-4"
                   />
                 </TiltCard>
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    CAD render
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    The final model: a hand crank drives a peg-studded drum that
-                    plucks the kalimba&apos;s tines in sequence as it rotates,
-                    housed in a shell sized to wrap around the instrument and
-                    hold it at an angle.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
 
-              <div className="flex flex-col overflow-hidden rounded-xl bg-card/70">
+              <CaseFigure
+                title="The build, working"
+                caption={
+                  <>
+                    Turning the crank rotates the drum, drawing each peg across a
+                    tine in order and plucking out the opening notes of the solo,
+                    just like the music boxes that inspired it.
+                  </>
+                }
+              >
                 <video
                   src="/projects/kalimbinator/demo.mp4"
                   className="aspect-[16/10] size-full object-cover"
@@ -141,17 +148,7 @@ export default function KalimbinatorPage() {
                   playsInline
                   preload="metadata"
                 />
-                <div className="flex flex-col gap-1 p-6">
-                  <span className="text-sm font-medium text-foreground">
-                    The build, working
-                  </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    Turning the crank rotates the drum, drawing each peg across a
-                    tine in order and plucking out the opening notes of the solo,
-                    just like the music boxes that inspired it.
-                  </p>
-                </div>
-              </div>
+              </CaseFigure>
             </div>
           </div>
         </section>
@@ -160,14 +157,14 @@ export default function KalimbinatorPage() {
         <section id="process" className="relative scroll-mt-16 py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-              How it came together
+              From sheet music to drum
             </h2>
 
             <ol className="mt-10 flex flex-col divide-y divide-border/40">
               <li className="grid gap-4 py-8 sm:grid-cols-[48px_1fr]">
-                <span className="font-mono text-sm font-medium text-muted-foreground">01</span>
+                <span className="font-display text-lg font-semibold tabular-nums text-muted-foreground">1</span>
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-semibold tracking-tight">Re-tuning the kalimba</h3>
+                  <h3 className="font-display text-lg font-semibold tracking-tight">Re-tuning the kalimba</h3>
                   <p className="leading-relaxed text-muted-foreground">
                     I disassembled a kalimba sized to fit my printer&apos;s build
                     plate, transposed the solo from tenor saxophone into concert
@@ -180,9 +177,9 @@ export default function KalimbinatorPage() {
               </li>
 
               <li className="grid gap-4 py-8 sm:grid-cols-[48px_1fr]">
-                <span className="font-mono text-sm font-medium text-muted-foreground">02</span>
+                <span className="font-display text-lg font-semibold tabular-nums text-muted-foreground">2</span>
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-semibold tracking-tight">Modeling the mechanism</h3>
+                  <h3 className="font-display text-lg font-semibold tracking-tight">Modeling the mechanism</h3>
                   <p className="leading-relaxed text-muted-foreground">
                     Working from the sheet music, I mapped each note onto the drum
                     in CAD and worked through six prototypes before landing on a
@@ -193,15 +190,16 @@ export default function KalimbinatorPage() {
               </li>
 
               <li className="grid gap-4 py-8 sm:grid-cols-[48px_1fr]">
-                <span className="font-mono text-sm font-medium text-muted-foreground">03</span>
+                <span className="font-display text-lg font-semibold tabular-nums text-muted-foreground">3</span>
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-semibold tracking-tight">Printing &amp; assembly</h3>
+                  <h3 className="font-display text-lg font-semibold tracking-tight">Printing &amp; assembly</h3>
                   <p className="leading-relaxed text-muted-foreground">
                     The full housing and drum came out of a single six-hour print,
                     and the assembly was mostly a matter of gluing the pieces into
                     place. After test-running it, I noticed a gap between the drum
                     and the kalimba and printed a separate spacer to close it so
-                    the pegs could reach the tines properly.
+                    the pegs could reach the tines. It doesn&apos;t play
+                    perfectly, but it plays the phrase.
                   </p>
                 </div>
               </li>
@@ -212,20 +210,7 @@ export default function KalimbinatorPage() {
         {/* Closing */}
         <section className="relative py-16 sm:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="max-w-2xl pt-8">
-              <p className="leading-relaxed text-muted-foreground">
-                The Kalimbinator doesn&apos;t play perfectly, but it plays, and
-                that was the point: a chance to take two things I care about,
-                engineering and music, and find a real connection between them.
-                Between the CAD work, the tuning, and the print-and-fit cycles, it
-                pulled together a lot of what I&apos;d picked up through robotics
-                and design into one instrument I can turn the crank on and hear
-                come to life.
-              </p>
-            </div>
-            <div className="mt-8">
-              <CaseStudyFooter next={{ href: "/projects/chopstick-ring", label: "Chopstick Ring" }} />
-            </div>
+            <CaseStudyFooter next={{ href: "/projects/chopstick-ring", label: "Chopstick Ring" }} />
           </div>
         </section>
       </main>
